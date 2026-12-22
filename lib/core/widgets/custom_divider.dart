@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
@@ -14,8 +14,8 @@ class CustomDivider extends StatelessWidget {
       mainAxisAlignment: .spaceBetween,
       children: [
         Container(
-          width: AppSizes.w150,
-          height: AppSizes.h1,
+          width: 150.w,
+          height: 1.h,
           decoration: BoxDecoration(color: AppColors.greyColor),
         ),
         CustomText(
@@ -25,8 +25,8 @@ class CustomDivider extends StatelessWidget {
           weight: FontWeightHelper.regular,
         ),
         Container(
-          width: AppSizes.w150,
-          height: AppSizes.h1,
+          width: 150.w,
+          height: 1.h,
           decoration: BoxDecoration(color: AppColors.greyColor),
         ),
       ],

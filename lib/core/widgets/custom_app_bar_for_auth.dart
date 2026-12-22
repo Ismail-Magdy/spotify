@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:spotify/core/helpers/app_icons.dart';
 import 'package:spotify/core/helpers/app_images.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 
 class CustomAppBarForAuth extends StatelessWidget
@@ -15,21 +15,17 @@ class CustomAppBarForAuth extends StatelessWidget
   Widget build(BuildContext context) {
     return AppBar(
       leading: Padding(
-        padding: .only(left: AppSizes.w20),
+        padding: .only(left: 20.w),
         child: GestureDetector(
           onTap: () => Navigator.pop(context),
           child: CircleAvatar(
-            radius: AppSizes.r24,
+            radius: 24.r,
             backgroundColor: AppColors.arrowBackCircleColor,
             child: SvgPicture.asset(AppIcons.arrowBack),
           ),
         ),
       ),
-      title: Image.asset(
-        AppImages.logoIcon,
-        height: AppSizes.h33,
-        width: AppSizes.w108,
-      ),
+      title: Image.asset(AppImages.logoIcon, height: 33.h, width: 108.w),
       centerTitle: true,
     );
   }

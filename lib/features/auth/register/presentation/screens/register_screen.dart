@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:spotify/core/constants/spacing.dart';
 import 'package:spotify/core/helpers/app_icons.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
@@ -33,7 +33,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: .symmetric(horizontal: AppSizes.w28),
+            padding: .symmetric(horizontal: 28.w),
             child: Column(
               children: [
                 //
@@ -42,7 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 CustomText(
                   text: AppStrings.register,
                   color: AppColors.blackTextColor,
-                  size: AppSizes.sp30,
+                  size: 30.sp,
                   weight: FontWeightHelper.bold,
                 ),
                 //
@@ -54,13 +54,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     CustomText(
                       text: AppStrings.ifYouNeedAnySupport,
                       color: AppColors.blackTextColor,
-                      size: AppSizes.sp12,
+                      size: 12.sp,
                       weight: FontWeightHelper.regular,
                     ),
                     CustomText(
                       text: AppStrings.clickHere,
                       color: AppColors.primaryColor,
-                      size: AppSizes.sp14,
+                      size: 14.sp,
                       weight: FontWeightHelper.regular,
                     ),
                   ],
@@ -121,7 +121,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     CustomText(
                       text: AppStrings.doYouHaveAnAccount,
                       color: AppColors.blackTextColor,
-                      size: AppSizes.sp12,
+                      size: 12.sp,
                       weight: FontWeightHelper.medium,
                     ),
                     GestureDetector(
@@ -132,7 +132,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: CustomText(
                         text: AppStrings.signIn,
                         color: AppColors.blueColor,
-                        size: AppSizes.sp14,
+                        size: 14.sp,
                         weight: FontWeightHelper.medium,
                       ),
                     ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
@@ -14,13 +14,13 @@ class CustomButton extends StatelessWidget {
     return MaterialButton(
       color: AppColors.primaryColor,
       minWidth: .infinity,
-      height: AppSizes.h92,
-      shape: RoundedRectangleBorder(borderRadius: .circular(AppSizes.sp30)),
+      height: 92.h,
+      shape: RoundedRectangleBorder(borderRadius: .circular(30.r)),
       onPressed: onPressed,
       child: CustomText(
         text: text,
         color: AppColors.mainWhiteTextColor,
-        size: AppSizes.sp22,
+        size: 22.sp,
         weight: FontWeightHelper.bold,
       ),
     );
