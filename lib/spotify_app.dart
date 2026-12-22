@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:spotify/core/routing/app_router.dart';
+import 'package:spotify/core/routing/routes.dart';
 import 'package:spotify/core/themes/app_theme.dart';
 import 'package:spotify/features/choose_mode/presentation/bloc/theme_cubit.dart';
-import 'package:spotify/features/get_started/presentation/screens/get_started_screen.dart';
 
 class SpotifyApp extends StatelessWidget {
-  const SpotifyApp({super.key});
+  final AppRouter appRouter;
+  const SpotifyApp({super.key, required this.appRouter});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,8 @@ class SpotifyApp extends StatelessWidget {
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,
                 themeMode: state,
-                home: GetStartedScreen(),
+                initialRoute: Routes.getStartedScreen,
+                onGenerateRoute: appRouter.generateRoute,
               ),
             ),
           ),

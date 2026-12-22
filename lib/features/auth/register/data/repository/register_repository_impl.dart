@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:spotify/core/errors/failure.dart';
+import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/features/auth/register/data/data_source/register_remote_data_source.dart';
 import 'package:spotify/features/auth/register/domain/entities/register_user_entity.dart';
 import 'package:spotify/features/auth/register/domain/repository/register_repository.dart';
@@ -24,7 +25,7 @@ class RegisterRepositoryImpl implements RegisterRepository {
 
       return const Right(null);
     } on FirebaseAuthException catch (e) {
-      return Left(ServerFailure(e.message ?? 'An unknown error occurred.'));
+      return Left(ServerFailure(e.message ?? AppStrings.someThingWrong));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

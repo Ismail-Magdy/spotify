@@ -5,9 +5,7 @@ import 'package:spotify/features/auth/register/domain/repository/register_reposi
 
 class RegisterUsecase {
   final RegisterRepository registerRepository;
-
   RegisterUsecase(this.registerRepository);
-
   Future<Either<Failure, void>> call(
     RegisterUserEntity registerUserEntity,
   ) async {

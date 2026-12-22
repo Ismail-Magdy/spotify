@@ -1,5 +1,5 @@
 class RegisterUserEntity {
-  const RegisterUserEntity({
+  RegisterUserEntity({
     required this.fullName,
     required this.email,
     required this.password,

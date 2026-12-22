@@ -29,4 +29,6 @@ class AppStrings {
   static const String enterEmail = "Enter Email";
   static const String createAccount = "Create Account";
   static const String doYouHaveAnAccount = "Do You Have An Account? ";
+
+  static const String someThingWrong = "SomeThing Wrong";
 }
