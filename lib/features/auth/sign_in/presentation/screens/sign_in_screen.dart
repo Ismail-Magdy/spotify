@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:spotify/core/helpers/app_icons.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/constants/spacing.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/themes/app_colors.dart';
@@ -33,7 +33,7 @@ class _SignInScreenState extends State<SignInScreen> {
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: .symmetric(horizontal: AppSizes.w28),
+            padding: .symmetric(horizontal: 28.w),
             child: Column(
               children: [
                 //
@@ -42,7 +42,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 CustomText(
                   text: AppStrings.signIn,
                   color: AppColors.blackTextColor,
-                  size: AppSizes.sp30,
+                  size: 30.sp,
                   weight: FontWeightHelper.bold,
                 ),
                 //
@@ -54,13 +54,13 @@ class _SignInScreenState extends State<SignInScreen> {
                     CustomText(
                       text: AppStrings.ifYouNeedAnySupport,
                       color: AppColors.blackTextColor,
-                      size: AppSizes.sp12,
+                      size: 12.sp,
                       weight: FontWeightHelper.regular,
                     ),
                     CustomText(
                       text: AppStrings.clickHere,
                       color: AppColors.primaryColor,
-                      size: AppSizes.sp14,
+                      size: 14.sp,
                       weight: FontWeightHelper.regular,
                     ),
                   ],
@@ -124,7 +124,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     CustomText(
                       text: AppStrings.notAMember,
                       color: AppColors.blackTextColor,
-                      size: AppSizes.sp12,
+                      size: 12.sp,
                       weight: FontWeightHelper.medium,
                     ),
                     GestureDetector(
@@ -137,7 +137,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       child: CustomText(
                         text: AppStrings.registerNow,
                         color: AppColors.blueColor,
-                        size: AppSizes.sp14,
+                        size: 14.sp,
                         weight: FontWeightHelper.medium,
                       ),
                     ),

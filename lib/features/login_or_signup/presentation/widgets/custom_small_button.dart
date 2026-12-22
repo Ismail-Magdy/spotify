@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
@@ -24,11 +24,11 @@ class CustomSmallButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: AppSizes.h73,
-        width: AppSizes.w147,
+        height: 73.h,
+        width: 147.w,
         decoration: BoxDecoration(
           color: buttonColor,
-          borderRadius: .circular(AppSizes.r30),
+          borderRadius: .circular(30.r),
           border: .all(
             width: 2,
             color: isBorder

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:spotify/core/helpers/app_icons.dart';
 import 'package:spotify/core/helpers/app_images.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/constants/spacing.dart';
 import 'package:spotify/core/themes/app_colors.dart';
@@ -37,10 +37,7 @@ class LoginOrSignupScreen extends StatelessWidget {
           ),
           //
           Padding(
-            padding: .symmetric(
-              horizontal: AppSizes.w20,
-              vertical: AppSizes.h40,
-            ),
+            padding: .symmetric(horizontal: 20.w, vertical: 40.h),
             child: Column(
               crossAxisAlignment: .center,
               children: [
@@ -50,7 +47,7 @@ class LoginOrSignupScreen extends StatelessWidget {
                   child: Align(
                     alignment: .centerLeft,
                     child: CircleAvatar(
-                      radius: AppSizes.r18,
+                      radius: 18.r,
                       backgroundColor: AppColors.arrowBackCircleColor,
                       child: SvgPicture.asset(AppIcons.arrowBack),
                     ),
@@ -58,11 +55,7 @@ class LoginOrSignupScreen extends StatelessWidget {
                 ),
                 verticalSpace(111),
                 // Logo
-                Image.asset(
-                  AppImages.logoIcon,
-                  height: AppSizes.h71,
-                  width: AppSizes.w235,
-                ),
+                Image.asset(AppImages.logoIcon, height: 71.h, width: 235.w),
                 //
                 verticalSpace(55),
                 //

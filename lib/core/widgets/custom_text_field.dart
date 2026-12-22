@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
@@ -42,9 +42,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
       controller: widget.controller,
       cursorColor: AppColors.primaryColor,
       cursorErrorColor: AppColors.redColor,
-      cursorWidth: AppSizes.w2,
+      cursorWidth: 2.w,
       keyboardType: widget.keyboardType,
-      textInputAction: TextInputAction.next,
+      textInputAction: .next,
       maxLines: 1,
       obscureText: isObscure,
       textAlignVertical: .center,
@@ -55,15 +55,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
         overflow: .ellipsis,
         color: AppColors.blackTextColor,
         fontWeight: FontWeightHelper.bold,
-        fontSize: AppSizes.sp16,
+        fontSize: 16.sp,
         fontFamily: AppStrings.fontFamily,
       ),
       //
       decoration: InputDecoration(
-        contentPadding: .symmetric(
-          vertical: AppSizes.h30,
-          horizontal: AppSizes.w20,
-        ),
+        contentPadding: .symmetric(vertical: 30.h, horizontal: 20.w),
         //
         suffixIcon: widget.isPassword
             ? IconButton(
@@ -80,23 +77,23 @@ class _CustomTextFieldState extends State<CustomTextField> {
             : widget.suffixIcon,
         //
         enabledBorder: OutlineInputBorder(
-          borderRadius: .circular(AppSizes.r30),
+          borderRadius: .circular(30.r),
           borderSide: const BorderSide(color: AppColors.greyColor),
         ),
         disabledBorder: OutlineInputBorder(
-          borderRadius: .circular(AppSizes.r30),
+          borderRadius: .circular(30.r),
           borderSide: const BorderSide(color: AppColors.greyTextColor),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: .circular(AppSizes.r30),
+          borderRadius: .circular(30.r),
           borderSide: const BorderSide(color: AppColors.primaryColor),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSizes.r30),
+          borderRadius: BorderRadius.circular(30.r),
           borderSide: const BorderSide(color: AppColors.redColor),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppSizes.r30),
+          borderRadius: BorderRadius.circular(30.r),
           borderSide: const BorderSide(color: AppColors.redColor),
         ),
         hintText: widget.hintText,

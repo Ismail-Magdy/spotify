@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/helpers/app_images.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/constants/spacing.dart';
 import 'package:spotify/core/themes/app_colors.dart';
@@ -23,17 +23,13 @@ class GetStartedScreen extends StatelessWidget {
           //
           Center(
             child: Padding(
-              padding: .symmetric(horizontal: AppSizes.w30),
+              padding: .symmetric(horizontal: 30.w),
               child: Column(
                 children: [
                   //
                   verticalSpace(37),
                   // Icon
-                  Image.asset(
-                    AppImages.logoIcon,
-                    width: AppSizes.w196,
-                    height: AppSizes.h59,
-                  ),
+                  Image.asset(AppImages.logoIcon, width: 196.w, height: 59.h),
                   //
                   Spacer(),
                   // Text

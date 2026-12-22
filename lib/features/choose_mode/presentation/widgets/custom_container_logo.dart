@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:spotify/core/helpers/app_sizes.dart';
 import 'package:spotify/core/constants/spacing.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
@@ -23,9 +23,9 @@ class CustomContainerLogo extends StatelessWidget {
         GestureDetector(
           onTap: onTap,
           child: Container(
-            padding: .all(AppSizes.h20),
-            height: AppSizes.h71,
-            width: AppSizes.w71,
+            padding: .all(20.h),
+            height: 71.h,
+            width: 71.w,
             decoration: BoxDecoration(
               color: AppColors.iconBackgroundColor,
               shape: .circle,
