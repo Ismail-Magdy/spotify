@@ -47,5 +47,19 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<!-- Google Sign-In: the iOS OAuth client of the Firebase project -->
+		<key>GIDClientID</key>
+		<string>530596133212-858e1o4hc06bingcvve6uhe1i8b2vf6c.apps.googleusercontent.com</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.530596133212-858e1o4hc06bingcvve6uhe1i8b2vf6c</string>
+				</array>
+			</dict>
+		</array>
 	</dict>
 </plist>

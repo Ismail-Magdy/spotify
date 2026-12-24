@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/helpers/app_images.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/constants/spacing.dart';
+import 'package:spotify/core/routing/routes.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/widgets/custom_button.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
-import 'package:spotify/features/choose_mode/presentation/screens/choose_mode_screen.dart';
 
 class GetStartedScreen extends StatelessWidget {
   const GetStartedScreen({super.key});
@@ -55,12 +55,7 @@ class GetStartedScreen extends StatelessWidget {
                   CustomButton(
                     text: AppStrings.getStarted,
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ChooseModeScreen(),
-                        ),
-                      );
+                      Navigator.pushNamed(context, Routes.chooseModeScreen);
                     },
                   ),
                   //
