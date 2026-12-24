@@ -17,7 +17,8 @@ class CustomAppBarForAuth extends StatelessWidget
       leading: Padding(
         padding: .only(left: 20.w),
         child: GestureDetector(
-          onTap: () => Navigator.pop(context),
+          // maybePop: never pops the root route (that would show a black screen).
+          onTap: () => Navigator.maybePop(context),
           child: CircleAvatar(
             radius: 24.r,
             backgroundColor: AppColors.arrowBackCircleColor,

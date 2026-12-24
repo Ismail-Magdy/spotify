@@ -20,7 +20,7 @@ class CustomDivider extends StatelessWidget {
         ),
         CustomText(
           text: AppStrings.or,
-          color: AppColors.blackTextColor,
+          color: Theme.of(context).colorScheme.onSurface,
           size: 14,
           weight: FontWeightHelper.regular,
         ),

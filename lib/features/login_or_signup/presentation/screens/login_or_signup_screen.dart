@@ -5,11 +5,10 @@ import 'package:spotify/core/helpers/app_icons.dart';
 import 'package:spotify/core/helpers/app_images.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/constants/spacing.dart';
+import 'package:spotify/core/routing/routes.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
-import 'package:spotify/features/auth/register/presentation/screens/register_screen.dart';
-import 'package:spotify/features/auth/sign_in/presentation/screens/sign_in_screen.dart';
 import 'package:spotify/features/login_or_signup/presentation/widgets/custom_small_button.dart';
 
 class LoginOrSignupScreen extends StatelessWidget {
@@ -17,6 +16,8 @@ class LoginOrSignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = Theme.of(context).colorScheme.onSurface;
+
     return Scaffold(
       body: Stack(
         children: [
@@ -43,7 +44,8 @@ class LoginOrSignupScreen extends StatelessWidget {
               children: [
                 //
                 GestureDetector(
-                  onTap: () => Navigator.pop(context),
+                  // maybePop: this is the root route after signing out.
+                  onTap: () => Navigator.maybePop(context),
                   child: Align(
                     alignment: .centerLeft,
                     child: CircleAvatar(
@@ -61,7 +63,7 @@ class LoginOrSignupScreen extends StatelessWidget {
                 //
                 CustomText(
                   text: AppStrings.enjoyListeningToMusic,
-                  color: AppColors.blackTextColor,
+                  color: textColor,
                   size: 26,
                   weight: FontWeightHelper.bold,
                 ),
@@ -71,7 +73,7 @@ class LoginOrSignupScreen extends StatelessWidget {
                 CustomText(
                   maxLines: 2,
                   text: AppStrings.spotifyIsProprietary,
-                  color: AppColors.blackTextColor,
+                  color: textColor,
                   size: 17,
                   weight: FontWeightHelper.regular,
                 ),
@@ -83,12 +85,8 @@ class LoginOrSignupScreen extends StatelessWidget {
                   children: [
                     //
                     CustomSmallButton(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const RegisterScreen(),
-                        ),
-                      ),
+                      onTap: () =>
+                          Navigator.pushNamed(context, Routes.registerScreen),
                       text: AppStrings.register,
                       textColor: AppColors.mainWhiteTextColor,
                       buttonColor: AppColors.primaryColor,
@@ -96,12 +94,10 @@ class LoginOrSignupScreen extends StatelessWidget {
                     ),
                     //
                     CustomSmallButton(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const SignInScreen()),
-                      ),
+                      onTap: () =>
+                          Navigator.pushNamed(context, Routes.signInScreen),
                       text: AppStrings.signIn,
-                      textColor: AppColors.blackTextColor,
+                      textColor: textColor,
                       buttonColor: AppColors.transparentColor,
                       isBorder: true,
                     ),

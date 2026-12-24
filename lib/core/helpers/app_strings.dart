@@ -6,7 +6,7 @@ class AppStrings {
   static const String chooseMode = "Choose Mode";
   static const String continueText = "Continue";
   static const String lightMode = "Light Mode";
-  static const String darkMode = "darkMode";
+  static const String darkMode = "Dark Mode";
   static const String spotifyIsProprietary =
       "Spotify is a proprietary Swedish audio\nstreaming and media services provider";
 
@@ -20,7 +20,6 @@ class AppStrings {
   static const String recoveryPassword = "Recovery Password";
   static const String or = "Or";
 
-  static const String enterUsernameOrEmail = "Enter Username Or Email";
   static const String password = "Password";
   static const String notAMember = "Not A Member ?";
   static const String registerNow = " Register Now";
@@ -30,5 +29,61 @@ class AppStrings {
   static const String createAccount = "Create Account";
   static const String doYouHaveAnAccount = "Do You Have An Account? ";
 
-  static const String someThingWrong = "SomeThing Wrong";
+  static const String someThingWrong = "Something went wrong. Please try again.";
+  static const String ok = "OK";
+
+  // Validation
+  static const String fullNameRequired = "Please enter your full name";
+  static const String emailRequired = "Please enter your email";
+  static const String invalidEmail = "Please enter a valid email address";
+  static const String passwordRequired = "Please enter your password";
+  static const String passwordTooShort =
+      "Password must be at least 6 characters";
+
+  // Auth errors
+  static const String invalidCredentials = "Incorrect email or password.";
+  static const String emailAlreadyInUse =
+      "An account already exists for this email. Try signing in instead.";
+  static const String weakPassword =
+      "This password is too weak. Please choose a stronger one.";
+  static const String userDisabled = "This account has been disabled.";
+  static const String tooManyRequests =
+      "Too many attempts. Please wait a moment and try again.";
+  static const String signInMethodDisabled =
+      "This sign-in method isn't enabled yet.";
+  static const String accountExistsWithDifferentCredential =
+      "An account already exists with this email using a different sign-in method.";
+  static const String googleSignInFailed =
+      "Google sign-in failed. Please try again.";
+  static const String signInCancelled = "Sign-in was cancelled.";
+  static const String noInternetConnection =
+      "No internet connection. Please check your network and try again.";
+  static const String permissionDenied =
+      "You don't have permission to do this.";
+  static const String emailNotVerified =
+      "Please verify your email before signing in.";
+
+  // Email verification
+  static const String verifyYourEmail = "Verify Your Email";
+  static String verificationEmailSent(String email) =>
+      "We've sent a verification link to $email.\nPlease verify your email, then sign in.";
+  static const String goToSignIn = "Go To Sign In";
+  static const String emailNotVerifiedTitle = "Email Not Verified";
+  static String emailNotVerifiedMessage(String email) =>
+      "$email hasn't been verified yet. Open the link we sent you (check your spam folder too), then sign in again.";
+  static const String resendEmail = "Resend Email";
+  static String verificationEmailResent(String email) =>
+      "A new verification link was sent to $email.";
+
+  // Social sign-in
+  static const String continueWithGoogle = "Continue with Google";
+  static const String continueWithApple = "Continue with Apple";
+  static const String comingSoon = "Coming Soon";
+  static const String appleSignInComingSoon =
+      "Sign in with Apple isn't available yet.\nPlease continue with Google or your email for now.";
+
+  // Home (placeholder)
+  static const String youAreSignedIn = "You're signed in!";
+  static const String homeComingSoon = "The home screen is coming soon.";
+  static const String signOut = "Sign Out";
 }

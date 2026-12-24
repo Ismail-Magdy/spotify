@@ -13,6 +13,9 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType,
     this.suffixIcon,
     this.validator,
+    this.textInputAction = TextInputAction.next,
+    this.onFieldSubmitted,
+    this.autofillHints,
   });
 
   final TextEditingController controller;
@@ -21,6 +24,9 @@ class CustomTextField extends StatefulWidget {
   final TextInputType? keyboardType;
   final Widget? suffixIcon;
   final String? Function(String?)? validator;
+  final TextInputAction textInputAction;
+  final void Function(String)? onFieldSubmitted;
+  final Iterable<String>? autofillHints;
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -39,12 +45,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     return TextFormField(
       autocorrect: false,
+      enableSuggestions: !widget.isPassword,
       controller: widget.controller,
       cursorColor: AppColors.primaryColor,
       cursorErrorColor: AppColors.redColor,
       cursorWidth: 2.w,
       keyboardType: widget.keyboardType,
-      textInputAction: .next,
+      textInputAction: widget.textInputAction,
+      onFieldSubmitted: widget.onFieldSubmitted,
+      autofillHints: widget.autofillHints,
       maxLines: 1,
       obscureText: isObscure,
       textAlignVertical: .center,
@@ -53,7 +62,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       //
       style: TextStyle(
         overflow: .ellipsis,
-        color: AppColors.blackTextColor,
+        color: Theme.of(context).colorScheme.onSurface,
         fontWeight: FontWeightHelper.bold,
         fontSize: 16.sp,
         fontFamily: AppStrings.fontFamily,
@@ -96,6 +105,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           borderRadius: BorderRadius.circular(30.r),
           borderSide: const BorderSide(color: AppColors.redColor),
         ),
+        errorMaxLines: 2,
         hintText: widget.hintText,
         hintStyle: const TextStyle(color: AppColors.greyTextColor),
       ),

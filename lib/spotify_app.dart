@@ -8,7 +8,12 @@ import 'package:spotify/features/choose_mode/presentation/bloc/theme_cubit.dart'
 
 class SpotifyApp extends StatelessWidget {
   final AppRouter appRouter;
-  const SpotifyApp({super.key, required this.appRouter});
+  final String initialRoute;
+  const SpotifyApp({
+    super.key,
+    required this.appRouter,
+    this.initialRoute = Routes.getStartedScreen,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +32,7 @@ class SpotifyApp extends StatelessWidget {
                 theme: AppTheme.lightTheme,
                 darkTheme: AppTheme.darkTheme,
                 themeMode: state,
-                initialRoute: Routes.getStartedScreen,
+                initialRoute: initialRoute,
                 onGenerateRoute: appRouter.generateRoute,
               ),
             ),

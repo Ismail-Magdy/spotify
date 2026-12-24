@@ -5,12 +5,12 @@ import 'package:spotify/core/helpers/app_icons.dart';
 import 'package:spotify/core/helpers/app_images.dart';
 import 'package:spotify/core/helpers/app_strings.dart';
 import 'package:spotify/core/constants/spacing.dart';
+import 'package:spotify/core/routing/routes.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/widgets/custom_button.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
 import 'package:spotify/features/choose_mode/presentation/bloc/theme_cubit.dart';
 import 'package:spotify/features/choose_mode/presentation/widgets/custom_container_logo.dart';
-import 'package:spotify/features/login_or_signup/presentation/screens/login_or_signup_screen.dart';
 
 class ChooseModeScreen extends StatelessWidget {
   const ChooseModeScreen({super.key});
@@ -69,12 +69,7 @@ class ChooseModeScreen extends StatelessWidget {
                   CustomButton(
                     text: AppStrings.continueText,
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => LoginOrSignupScreen(),
-                        ),
-                      );
+                      Navigator.pushNamed(context, Routes.loginOrSignupScreen);
                     },
                   ),
                   //

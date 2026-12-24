@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:spotify/core/di/service_locator.dart';
 import 'package:spotify/core/routing/routes.dart';
+import 'package:spotify/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:spotify/features/auth/presentation/screens/register_screen.dart';
+import 'package:spotify/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:spotify/features/choose_mode/presentation/screens/choose_mode_screen.dart';
 import 'package:spotify/features/get_started/presentation/screens/get_started_screen.dart';
+import 'package:spotify/features/home/presentation/screens/home_screen.dart';
 import 'package:spotify/features/login_or_signup/presentation/screens/login_or_signup_screen.dart';
 
 class AppRouter {
@@ -9,17 +15,57 @@ class AppRouter {
     switch (settings.name) {
       ///GetStartedScreen
       case Routes.getStartedScreen:
-        return MaterialPageRoute(builder: (_) => const GetStartedScreen());
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const GetStartedScreen(),
+        );
 
       /// ChooseModeScreen
       case Routes.chooseModeScreen:
-        return MaterialPageRoute(builder: (_) => const ChooseModeScreen());
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const ChooseModeScreen(),
+        );
 
       /// LoginOrSignupScreen
       case Routes.loginOrSignupScreen:
-        return MaterialPageRoute(builder: (_) => const LoginOrSignupScreen());
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const LoginOrSignupScreen(),
+        );
+
+      /// RegisterScreen
+      case Routes.registerScreen:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => _withAuthCubit(const RegisterScreen()),
+        );
+
+      /// SignInScreen (optional argument: the email to prefill)
+      case Routes.signInScreen:
+        final email = settings.arguments as String?;
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => _withAuthCubit(SignInScreen(initialEmail: email)),
+        );
+
+      /// HomeScreen
+      case Routes.homeScreen:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => _withAuthCubit(const HomeScreen()),
+        );
+
       default:
         return null;
     }
+  }
+
+  /// Every screen gets its own cubit, so states never leak between screens.
+  Widget _withAuthCubit(Widget screen) {
+    return BlocProvider(
+      create: (_) => serviceLocator<AuthCubit>(),
+      child: screen,
+    );
   }
 }
