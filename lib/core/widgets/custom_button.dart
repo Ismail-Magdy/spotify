@@ -14,14 +14,14 @@ class CustomButton extends StatelessWidget {
   final String text;
   final void Function()? onPressed;
 
-  /// Shows a spinner and ignores taps, e.g. while a request is in flight.
+  /// Shows a spinner and ignores taps, e.g. while a request is in flight
   final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     return MaterialButton(
       color: AppColors.primaryColor,
-      // Keep the brand color while loading instead of the greyed-out look.
+      // Keep the brand color while loading instead of the greyed-out look
       disabledColor: isLoading ? AppColors.primaryColor : null,
       minWidth: .infinity,
       height: 92.h,

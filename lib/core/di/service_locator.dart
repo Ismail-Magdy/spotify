@@ -50,7 +50,7 @@ import 'package:spotify/features/songs/domain/use_cases/search_songs_usecase.dar
 
 final serviceLocator = GetIt.instance;
 
-/// Call after `HydratedBloc.storage` is set: favorites are saved there.
+/// Call after `HydratedBloc.storage` is set: favorites are saved there
 Future<void> setupServiceLocator() async {
   // External
   serviceLocator.registerLazySingleton<FirebaseAuth>(
@@ -185,7 +185,7 @@ void _setupProfile() {
   );
 }
 
-/// Cubits of single screens: a fresh instance each time.
+/// Cubits of single screens: a fresh instance each time
 void _setupScreens() {
   serviceLocator.registerFactory<HomeCubit>(
     () => HomeCubit(

@@ -5,11 +5,11 @@ class Routes {
   static const String registerScreen = "/registerScreen";
   static const String signInScreen = "/signInScreen";
 
-  /// The main shell: Home, Discover, Favorites and Profile tabs.
+  /// The main shell: Home, Discover, Favorites and Profile tabs
   static const String homeScreen = "/homeScreen";
   static const String musicPlayerScreen = "/musicPlayerScreen";
   static const String lyricsScreen = "/lyricsScreen";
 
-  /// Argument: the artist id (int).
+  /// Argument: the artist id (int)
   static const String artistScreen = "/artistScreen";
 }

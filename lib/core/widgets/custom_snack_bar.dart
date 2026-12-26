@@ -4,7 +4,7 @@ import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
 
-/// Replaces any visible snack bar, so repeated errors don't queue up.
+/// Replaces any visible snack bar, so repeated errors don't queue up
 void showCustomSnackBar(
   BuildContext context,
   String message, {
@@ -16,7 +16,7 @@ void showCustomSnackBar(
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        behavior: SnackBarBehavior.floating,
+        behavior: .floating,
         backgroundColor: isError ? colorScheme.error : colorScheme.primary,
         shape: RoundedRectangleBorder(borderRadius: .circular(16.r)),
         content: CustomText(

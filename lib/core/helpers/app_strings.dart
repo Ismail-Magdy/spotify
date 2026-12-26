@@ -29,7 +29,8 @@ class AppStrings {
   static const String createAccount = "Create Account";
   static const String doYouHaveAnAccount = "Do You Have An Account? ";
 
-  static const String someThingWrong = "Something went wrong. Please try again.";
+  static const String someThingWrong =
+      "Something went wrong. Please try again.";
   static const String ok = "OK";
 
   // Validation

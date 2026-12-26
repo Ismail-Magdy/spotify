@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Network image with a themed placeholder while loading and on errors.
+/// Network image with a themed placeholder while loading and on errors
 class AppNetworkImage extends StatelessWidget {
   const AppNetworkImage({
     super.key,
     required this.url,
     this.width,
     this.height,
-    this.borderRadius = BorderRadius.zero,
-    this.fit = BoxFit.cover,
+    this.borderRadius = .zero,
+    this.fit = .cover,
   });
 
   final String url;

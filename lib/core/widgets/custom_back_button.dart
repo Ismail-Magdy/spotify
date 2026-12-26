@@ -4,18 +4,18 @@ import 'package:flutter_svg/svg.dart';
 import 'package:spotify/core/helpers/app_icons.dart';
 import 'package:spotify/core/themes/app_colors.dart';
 
-/// The round back button of the design, adapted to light and dark themes.
+/// The round back button of the design, adapted to light and dark themes
 class CustomBackButton extends StatelessWidget {
   const CustomBackButton({super.key, this.onTap, this.onImage = false});
 
   final VoidCallback? onTap;
 
-  /// Use a translucent dark circle when drawn over a photo.
+  /// Use a translucent dark circle when drawn over a photo
   final bool onImage;
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = Theme.of(context).brightness == .dark;
     final background = onImage
         ? AppColors.blackColor.withValues(alpha: 0.35)
         : isDark
@@ -32,7 +32,7 @@ class CustomBackButton extends StatelessWidget {
         backgroundColor: background,
         child: SvgPicture.asset(
           AppIcons.arrowBack,
-          colorFilter: ColorFilter.mode(arrowColor, BlendMode.srcIn),
+          colorFilter: .mode(arrowColor, .srcIn),
         ),
       ),
     );

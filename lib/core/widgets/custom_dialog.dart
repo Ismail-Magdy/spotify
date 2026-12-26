@@ -6,7 +6,7 @@ import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
 
 /// Shows a centered [CustomDialog]. The dialog closes itself before running
-/// the tapped action, so actions can safely navigate or show other UI.
+/// the tapped action, so actions can safely navigate or show other UI
 Future<void> showCustomDialog(
   BuildContext context, {
   required IconData icon,

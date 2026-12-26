@@ -6,7 +6,7 @@ import 'package:spotify/core/themes/app_colors.dart';
 import 'package:spotify/core/themes/font_weight_helpers.dart';
 import 'package:spotify/core/widgets/custom_text.dart';
 
-/// Centered message with an optional Retry action.
+/// Centered message with an optional Retry action
 class ErrorView extends StatelessWidget {
   const ErrorView({
     super.key,
