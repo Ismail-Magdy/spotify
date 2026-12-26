@@ -52,7 +52,7 @@ class ArtistScreen extends StatelessWidget {
   }
 }
 
-/// Loading / error body that keeps a back button.
+/// Loading , error body that keeps a back button
 class _Placeholder extends StatelessWidget {
   const _Placeholder({required this.child});
 
@@ -91,7 +91,7 @@ class _ArtistContent extends StatelessWidget {
             child: SizedBox(
               height: 190.h,
               child: ListView.separated(
-                scrollDirection: Axis.horizontal,
+                scrollDirection: .horizontal,
                 padding: .symmetric(horizontal: 24.w),
                 itemCount: artist.albums.length,
                 separatorBuilder: (_, _) => horizontalSpace(14),
