@@ -13,18 +13,17 @@ import 'package:spotify/spotify_app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Make Mobile Vertical Only
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await SystemChrome.setPreferredOrientations([.portraitUp]);
   // Initialize FireBase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  // Dependency Injection
-  await setupServiceLocator();
-  // Theming Of App
+  // Local storage: theme mode and liked songs
   HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory: HydratedStorageDirectory(
       (await getApplicationDocumentsDirectory()).path,
     ),
-    //
   );
+  // Dependency Injection (needs the storage above)
+  await setupServiceLocator();
   // Signed-in users with a verified email skip onboarding
   final signedInUser = await serviceLocator<GetSignedInUserUsecase>()();
   runApp(

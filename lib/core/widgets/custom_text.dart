@@ -11,6 +11,7 @@ class CustomText extends StatelessWidget {
     required this.weight,
     this.textAlign = .center,
     this.maxLines = 1,
+    this.overflow,
   });
   final String text;
   final Color color;
@@ -18,12 +19,14 @@ class CustomText extends StatelessWidget {
   final FontWeight weight;
   final int maxLines;
   final TextAlign textAlign;
+  final TextOverflow? overflow;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
       maxLines: maxLines,
+      overflow: overflow,
       textAlign: textAlign,
       style: TextStyle(
         color: color,

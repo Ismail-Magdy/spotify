@@ -16,6 +16,9 @@ class CustomTextField extends StatefulWidget {
     this.textInputAction = TextInputAction.next,
     this.onFieldSubmitted,
     this.autofillHints,
+    this.onChanged,
+    this.focusNode,
+    this.prefixIcon,
   });
 
   final TextEditingController controller;
@@ -27,6 +30,9 @@ class CustomTextField extends StatefulWidget {
   final TextInputAction textInputAction;
   final void Function(String)? onFieldSubmitted;
   final Iterable<String>? autofillHints;
+  final void Function(String)? onChanged;
+  final FocusNode? focusNode;
+  final Widget? prefixIcon;
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -47,12 +53,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
       autocorrect: false,
       enableSuggestions: !widget.isPassword,
       controller: widget.controller,
+      focusNode: widget.focusNode,
       cursorColor: AppColors.primaryColor,
       cursorErrorColor: AppColors.redColor,
       cursorWidth: 2.w,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
       onFieldSubmitted: widget.onFieldSubmitted,
+      onChanged: widget.onChanged,
       autofillHints: widget.autofillHints,
       maxLines: 1,
       obscureText: isObscure,
@@ -70,6 +78,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       //
       decoration: InputDecoration(
         contentPadding: .symmetric(vertical: 30.h, horizontal: 20.w),
+        prefixIcon: widget.prefixIcon,
         //
         suffixIcon: widget.isPassword
             ? IconButton(

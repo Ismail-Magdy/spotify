@@ -2,73 +2,59 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:spotify/core/constants/spacing.dart';
-import 'package:spotify/core/helpers/app_images.dart';
-import 'package:spotify/core/helpers/app_strings.dart';
-import 'package:spotify/core/routing/routes.dart';
 import 'package:spotify/core/themes/app_colors.dart';
-import 'package:spotify/core/themes/font_weight_helpers.dart';
-import 'package:spotify/core/widgets/custom_button.dart';
-import 'package:spotify/core/widgets/custom_snack_bar.dart';
-import 'package:spotify/core/widgets/custom_text.dart';
-import 'package:spotify/features/auth/presentation/bloc/auth_cubit.dart';
+import 'package:spotify/core/widgets/error_view.dart';
+import 'package:spotify/features/home/presentation/bloc/home_cubit.dart';
+import 'package:spotify/features/home/presentation/widgets/featured_banner.dart';
+import 'package:spotify/features/home/presentation/widgets/home_app_bar.dart';
+import 'package:spotify/features/home/presentation/widgets/home_tabs_section.dart';
+import 'package:spotify/features/home/presentation/widgets/playlist_section.dart';
+import 'package:spotify/features/music_player/presentation/helpers/play_songs.dart';
 
-/// Placeholder destination after signing in, until the real Home is built.
+/// The Home tab of the main shell.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.onSearchTap});
 
-  void _onAuthStateChanged(BuildContext context, AuthState state) {
-    switch (state) {
-      case AuthSignedOut():
-        Navigator.pushNamedAndRemoveUntil(
-          context,
-          Routes.loginOrSignupScreen,
-          (_) => false,
-        );
-      case AuthError(:final message):
-        showCustomSnackBar(context, message, isError: true);
-      default:
-        break;
-    }
-  }
+  /// Switches the shell to the Discover tab.
+  final VoidCallback onSearchTap;
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AuthCubit, AuthState>(
-      listener: _onAuthStateChanged,
-      child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: Image.asset(AppImages.logoIcon, height: 33.h, width: 108.w),
-        ),
-        body: Center(
-          child: Padding(
-            padding: .symmetric(horizontal: 28.w),
-            child: Column(
-              mainAxisSize: .min,
+    return Scaffold(
+      appBar: HomeAppBar(onSearchTap: onSearchTap),
+      body: BlocBuilder<HomeCubit, HomeState>(
+        builder: (context, state) => switch (state) {
+          HomeLoading() => const Center(
+            child: CircularProgressIndicator(color: AppColors.primaryColor),
+          ),
+          HomeError(:final message) => ErrorView(
+            message: message,
+            onRetry: context.read<HomeCubit>().load,
+          ),
+          HomeLoaded(:final featuredSong, :final newSongs, :final playlistSongs) =>
+              RefreshIndicator(
+            color: AppColors.primaryColor,
+            onRefresh: context.read<HomeCubit>().load,
+            child: ListView(
+              padding: .only(top: 8.h, bottom: 24.h),
               children: [
-                CustomText(
-                  text: AppStrings.youAreSignedIn,
-                  color: Theme.of(context).colorScheme.onSurface,
-                  size: 26,
-                  weight: FontWeightHelper.bold,
+                Padding(
+                  padding: .symmetric(horizontal: 28.w),
+                  child: FeaturedBanner(
+                    onTap: switch (featuredSong) {
+                      final song? => () => context.playSongs([song], 0),
+                      null => null,
+                    },
+                  ),
                 ),
-                verticalSpace(12),
-                CustomText(
-                  text: AppStrings.homeComingSoon,
-                  color: AppColors.greyTextColor,
-                  size: 16,
-                  weight: FontWeightHelper.regular,
-                ),
-                verticalSpace(40),
-                CustomButton(
-                  text: AppStrings.signOut,
-                  onPressed: () => context.read<AuthCubit>().signOut(),
-                ),
+                verticalSpace(32),
+                HomeTabsSection(songs: newSongs),
+                verticalSpace(32),
+                PlaylistSection(songs: playlistSongs),
               ],
             ),
           ),
-        ),
+        },
       ),
     );
   }

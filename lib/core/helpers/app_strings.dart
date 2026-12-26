@@ -82,8 +82,65 @@ class AppStrings {
   static const String appleSignInComingSoon =
       "Sign in with Apple isn't available yet.\nPlease continue with Google or your email for now.";
 
-  // Home (placeholder)
-  static const String youAreSignedIn = "You're signed in!";
-  static const String homeComingSoon = "The home screen is coming soon.";
   static const String signOut = "Sign Out";
+  static const String retry = "Retry";
+
+  // Catalog errors
+  static const String couldNotLoadSongs =
+      "Couldn't load songs. Please try again.";
+  static const String couldNotPlaySong = "Couldn't play this song.";
+  static const String couldNotSaveFavorites = "Couldn't update your likes.";
+
+  // Home
+  static const String news = "News";
+  static const String video = "Video";
+  static const String artists = "Artists";
+  static const String podcasts = "Podcasts";
+  static const String playlist = "Playlist";
+  static const String seeMore = "See More";
+  static const String seeLess = "See Less";
+  static const String newAlbum = "New Album";
+  static const String featuredAlbumTitle = "Happier Than\nEver";
+  static const String featuredArtist = "Billie Eilish";
+  static const String tabComingSoon = "Coming soon to this tab.";
+  static const String switchToDarkMode = "Dark Mode";
+  static const String switchToLightMode = "Light Mode";
+
+  // Player & lyrics
+  static const String nowPlaying = "Now playing";
+  static const String lyrics = "Lyrics";
+  static const String couldNotLoadLyrics = "Lyrics aren't available.";
+  static const String previewNote = "30-second preview";
+
+  // Artist
+  static const String albums = "Albums";
+  static const String songs = "Songs";
+  static const String playAll = "Play All";
+  static const String shufflePlay = "Shuffle Play";
+  static String artistStats(int albums, int tracks) =>
+      "$albums Albums , $tracks Tracks";
+  static String artistBio(String name, String genre) =>
+      "$name is a $genre artist. Listen to their latest albums and most popular songs, and add your favorites to your likes.";
+
+  // Song options
+  static const String addToFavorites = "Add to Likes";
+  static const String removeFromFavorites = "Remove from Likes";
+  static const String goToArtist = "Go to Artist";
+
+  // Discover
+  static const String discover = "Discover";
+  static const String searchHint = "Search songs or artists";
+  static const String searchPrompt = "Find your next favorite song.";
+  static const String noResults = "No songs found.";
+
+  // Favorites
+  static const String likedSongs = "Liked Songs";
+  static const String noLikedSongs =
+      "Songs you like will show up here.\nTap the heart on any song.";
+
+  // Profile
+  static const String profile = "Profile";
+  static const String followers = "Followers";
+  static const String following = "Following";
+  static const String publicPlaylists = "PUBLIC PLAYLISTS";
 }

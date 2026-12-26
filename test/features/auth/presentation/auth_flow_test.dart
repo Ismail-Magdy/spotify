@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spotify/core/di/service_locator.dart';
@@ -10,24 +11,32 @@ import 'package:spotify/core/themes/app_theme.dart';
 import 'package:spotify/core/widgets/custom_button.dart';
 import 'package:spotify/features/auth/presentation/bloc/auth_cubit.dart';
 import 'package:spotify/features/auth/presentation/screens/sign_in_screen.dart';
-import 'package:spotify/features/home/presentation/screens/home_screen.dart';
+import 'package:spotify/features/favorites/presentation/bloc/favorites_cubit.dart';
+import 'package:spotify/features/main/presentation/screens/main_screen.dart';
+import 'package:spotify/features/music_player/presentation/bloc/music_player_cubit.dart';
 
 import '../../../helpers/fake_auth_repository.dart';
+import '../../../helpers/fake_music_repositories.dart';
 import '../../../helpers/load_app_fonts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late FakeAuthRepository repository;
+  late MusicFakes music;
 
   setUpAll(loadAppFonts);
 
   setUp(() {
     repository = FakeAuthRepository();
     serviceLocator.registerFactory<AuthCubit>(() => buildAuthCubit(repository));
+    music = MusicFakes()..register();
   });
 
-  tearDown(() => serviceLocator.reset());
+  tearDown(() async {
+    await serviceLocator.reset();
+    await music.player.dispose();
+  });
 
   /// Pumps the real router at [initialRoute] on a phone-sized screen.
   Future<void> pumpApp(WidgetTester tester, String initialRoute) async {
@@ -40,10 +49,17 @@ void main() {
         designSize: const Size(390, 844),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (context, child) => MaterialApp(
-          theme: AppTheme.lightTheme,
-          initialRoute: initialRoute,
-          onGenerateRoute: AppRouter().generateRoute,
+        // The same app-wide cubits SpotifyApp provides.
+        builder: (context, child) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: serviceLocator<MusicPlayerCubit>()),
+            BlocProvider(create: (_) => serviceLocator<FavoritesCubit>()..load()),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            initialRoute: initialRoute,
+            onGenerateRoute: AppRouter().generateRoute,
+          ),
         ),
       ),
     );
@@ -118,7 +134,7 @@ void main() {
       await tapButton(tester, AppStrings.signIn);
 
       expect(find.text(AppStrings.emailNotVerifiedTitle), findsOneWidget);
-      expect(find.byType(HomeScreen), findsNothing);
+      expect(find.byType(MainScreen), findsNothing);
       expect(repository.calls, ['signIn', 'signOut']);
 
       await tester.tap(find.text(AppStrings.resendEmail));
@@ -136,21 +152,33 @@ void main() {
     },
   );
 
-  testWidgets('a verified user lands on Home and can sign out', (
-    tester,
-  ) async {
-    await pumpApp(tester, Routes.signInScreen);
+  testWidgets(
+    'a verified user lands on Home and can sign out from Profile',
+    (tester) async {
+      await pumpApp(tester, Routes.signInScreen);
 
-    await fillSignInForm(tester);
-    await tapButton(tester, AppStrings.signIn);
+      await fillSignInForm(tester);
+      await tapButton(tester, AppStrings.signIn);
 
-    expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(MainScreen), findsOneWidget);
+      expect(find.text(AppStrings.playlist), findsOneWidget);
 
-    await tapButton(tester, AppStrings.signOut);
+      // Profile tab → ⋮ → Sign Out
+      await tester.tap(find.byIcon(Icons.person_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text(testProfile.fullName), findsOneWidget);
 
-    expect(find.byType(HomeScreen), findsNothing);
-    expect(find.text(AppStrings.enjoyListeningToMusic), findsOneWidget);
-  });
+      await tester.tap(find.byIcon(Icons.more_vert_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.signOut));
+      await tester.pumpAndSettle();
+
+      expect(repository.calls.last, 'signOut');
+      expect(music.player.calls, contains('stop'));
+      expect(find.byType(MainScreen), findsNothing);
+      expect(find.text(AppStrings.enjoyListeningToMusic), findsOneWidget);
+    },
+  );
 
   testWidgets('Google sign-in from Register goes straight to Home', (
     tester,
@@ -161,6 +189,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.calls, ['signInWithGoogle']);
-    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(MainScreen), findsOneWidget);
   });
 }
